@@ -7,21 +7,22 @@
 
   <!-- Meta Pixel Code -->
   <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1680450370152820');
-  fbq('track', 'PageView');
-  fbq('track', 'CompleteRegistration');
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1680450370152820');
+    fbq('track', 'PageView');
+    fbq('track', 'CompleteRegistration');
   </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1680450370152820&ev=PageView&noscript=1"
-  /></noscript>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+         src="https://www.facebook.com/tr?id=1680450370152820&ev=PageView&noscript=1" />
+  </noscript>
   <!-- End Meta Pixel Code -->
 
   <style>
@@ -133,7 +134,7 @@
     </div>
 
     <p class="timer-text">
-      Redirecting to Telegram in <span id="countdown">2.5</span> seconds...
+      Redirecting to Telegram in <span id="countdown">3</span> seconds...
     </p>
 
     <a id="tgLink" class="tg-btn" href="https://t.me/+4IJt8pwAscE0NTQ1">
@@ -143,24 +144,19 @@
 
   <script>
     const telegramUrl = "https://t.me/+4IJt8pwAscE0NTQ1";
-    const delayMs = 2500;
+    let seconds = 3;
     const countdownEl = document.getElementById("countdown");
-    const startTime = Date.now();
 
-    const interval = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const remaining = Math.max(0, (delayMs - elapsed) / 1000);
-      countdownEl.textContent = remaining > 0 ? remaining.toFixed(1) : "0.0";
-      if (remaining <= 0) {
-        clearInterval(interval);
+    const timer = setInterval(() => {
+      seconds--;
+      if (seconds > 0) {
+        countdownEl.textContent = seconds;
+      } else {
+        countdownEl.textContent = "0";
+        clearInterval(timer);
+        window.location.href = telegramUrl;
       }
-    }, 100);
-
-    setTimeout(() => {
-      clearInterval(interval);
-      countdownEl.textContent = "0.0";
-      window.location.href = telegramUrl;
-    }, delayMs);
+    }, 1000);
   </script>
 </body>
 </html>
