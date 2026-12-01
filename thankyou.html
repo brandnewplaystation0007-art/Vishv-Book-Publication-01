@@ -134,7 +134,7 @@
     </div>
 
     <p class="timer-text">
-      Redirecting to Telegram in <span id="countdown">3</span> seconds...
+      Redirecting to Telegram in <span id="countdown">2.5</span> seconds...
     </p>
 
     <a id="tgLink" class="tg-btn" href="https://t.me/+4IJt8pwAscE0NTQ1">
@@ -144,19 +144,24 @@
 
   <script>
     const telegramUrl = "https://t.me/+4IJt8pwAscE0NTQ1";
-    let seconds = 3;
+    const delayMs = 2500;
     const countdownEl = document.getElementById("countdown");
+    const startTime = Date.now();
 
-    const timer = setInterval(() => {
-      seconds--;
-      if (seconds > 0) {
-        countdownEl.textContent = seconds;
-      } else {
-        countdownEl.textContent = "0";
-        clearInterval(timer);
-        window.location.href = telegramUrl;
+    const interval = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const remaining = Math.max(0, (delayMs - elapsed) / 1000);
+      countdownEl.textContent = remaining > 0 ? remaining.toFixed(1) : "0.0";
+      if (remaining <= 0) {
+        clearInterval(interval);
       }
-    }, 1000);
+    }, 100);
+
+    setTimeout(() => {
+      clearInterval(interval);
+      countdownEl.textContent = "0.0";
+      window.location.href = telegramUrl;
+    }, delayMs);
   </script>
 </body>
 </html>
