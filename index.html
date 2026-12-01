@@ -51,9 +51,45 @@
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 16px;
-      padding: 20px 16px;
+      padding: 22px 16px;
       text-align: center;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: clamp(12.5px, 3.8vw, 14.5px);
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+    h1 {
+      font-size: clamp(21px, 6.4vw, 26px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 6px 0 8px;
+      word-wrap: break-word;
+    }
+    .tagline {
+      font-size: clamp(13px, 3.8vw, 14.5px);
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .status-box {
+      background: #0f172a;
+      border: 1px solid #283548;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: clamp(13.5px, 3.9vw, 15px);
+      font-weight: 600;
+      color: #facc15;
+      line-height: 1.4;
     }
     .tg-btn {
       display: flex;
@@ -69,90 +105,43 @@
       line-height: 1.25;
       padding: 13px 14px;
       border-radius: 12px;
-      margin: 12px 0;
+      margin: 10px 0;
       box-shadow: 0 4px 12px rgba(0, 136, 204, 0.35);
       touch-action: manipulation;
     }
     .tg-btn:active {
       transform: scale(0.99);
     }
-    h1 {
-      font-size: clamp(22px, 6.8vw, 28px);
-      font-weight: 800;
-      line-height: 1.2;
-      margin: 10px 0 8px;
-      word-wrap: break-word;
-    }
-    .tagline {
-      font-size: clamp(12.5px, 3.6vw, 14px);
-      font-weight: 600;
-      color: #cbd5e1;
-      line-height: 1.45;
-      margin-bottom: 16px;
-    }
-    .badge {
-      display: inline-block;
-      background: #16a34a;
-      color: #ffffff;
-      font-size: clamp(13.5px, 4vw, 15.5px);
-      font-weight: 800;
-      padding: 8px 16px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      letter-spacing: 0.3px;
-    }
-    .features {
-      text-align: left;
-      background: #0f172a;
-      border: 1px solid #283548;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      list-style: none;
-    }
-    .features li {
-      font-size: clamp(13.5px, 3.9vw, 15.5px);
-      font-weight: 600;
-      line-height: 1.4;
-      padding: 9px 2px;
-      border-bottom: 1px solid #1e293b;
-      word-wrap: break-word;
-    }
-    .features li:last-child {
-      border-bottom: none;
-    }
-    .urgency {
-      font-size: clamp(13.5px, 3.9vw, 15px);
-      font-weight: 700;
-      color: #facc15;
-      line-height: 1.35;
-      margin: 10px 0 6px;
-    }
   </style>
 </head>
 <body>
   <div class="container">
-    <a class="tg-btn" href="thankyou.html">
-      JOIN TELEGRAM &amp; START WORK 💼
-    </a>
+    <div class="badge">WELCOME · OFFICIAL CHANNEL</div>
 
-    <h1>Work From Home Job ✍️</h1>
-    <p class="tagline">No Investment · Simple Work · Weekly Payment</p>
+    <h1>Vishv Book Publication</h1>
+    <p class="tagline">Tap below to open the Official Channel &amp; continue.</p>
 
-    <div class="badge">JOB GUARANTEE ✔️</div>
+    <div class="status-box">
+      ⚡ Tap below to Open Official Channel
+    </div>
 
-    <ul class="features">
-      <li>✔️ Handwriting Work</li>
-      <li>✔️ Part Time &amp; Full Time Available</li>
-      <li>✔️ Fresher &amp; Students Can Apply</li>
-      <li>✔️ Earn ₹18,000 – ₹25,000 Monthly</li>
-    </ul>
-
-    <p class="urgency">⚡ Limited Seats Available 🚀</p>
-
-    <a class="tg-btn" href="thankyou.html">
-      JOIN TELEGRAM &amp; START WORK 💼
+    <a id="openChannelBtn" class="tg-btn" href="thankyou.html">
+      OPEN OFFICIAL CHANNEL 📲
     </a>
   </div>
+
+  <script>
+    
+    const thankYouUrl = "thankyou.html";
+    const btn = document.getElementById("openChannelBtn");
+
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      try {
+        window.open(channelUrl, "_blank", "noopener,noreferrer");
+      } catch (err) {}
+      window.location.href = thankYouUrl;
+    });
+  </script>
 </body>
 </html>
